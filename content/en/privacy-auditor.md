@@ -36,4 +36,4 @@ Android 7.0 (API 24) or later.
 
 ## Availability
 
-Privacy Auditor is coming to Google Play. Questions are welcome at {{< contact >}}.
+Privacy Auditor is available on Google Play. Questions are welcome at {{< contact >}}.

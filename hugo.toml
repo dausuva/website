@@ -65,10 +65,10 @@ enableGitInfo = true      # real lastmod dates in the sitemap (the workflow chec
   matrixName = "Matrix"
   matrixPlayUrl = "https://play.google.com/store/apps/details?id=com.focsd.matrix"
   matrixPlayLive = true
-  # Privacy Auditor (Android app, package com.focsd.privacy.audit). privacyAuditorPlayLive = false: the Play listing is not published yet, so the page says "coming soon". Set it to true on release day.
+  # Privacy Auditor (Android app, package com.focsd.privacy.audit). privacyAuditorPlayLive = true: the listing is published and the card links to it (set false to show "coming soon").
   privacyAuditorName = "Privacy Auditor"
   privacyAuditorPlayUrl = "https://play.google.com/store/apps/details?id=com.focsd.privacy.audit"
-  privacyAuditorPlayLive = false
+  privacyAuditorPlayLive = true
 
 # The product index: the homepage lists these products in this order; each language lists its own.
 # A text may contain {token} placeholders. They are filled from [params] above with the lower-case parameter key, for example {pricefirstyear}, {backupprice} or {operatingsystems},
