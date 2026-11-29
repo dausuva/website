@@ -55,7 +55,7 @@ enableGitInfo = true      # real lastmod dates in the sitemap (the workflow chec
   backupVersion = "0.8.0"
   backupPrice = "€1.99"
   backupStoreUrl = "https://apps.microsoft.com/detail/9P42FJ0BN3RZ"
-  backupStoreLive = false
+  backupStoreLive = true
   companionName = "Backup Companion"
   companionPlayUrl = "https://play.google.com/store/apps/details?id=com.dausuva.backup"
   companionPrice = "€1.99"
