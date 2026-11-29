@@ -70,6 +70,7 @@ layouts/_partials/search-title.html
 layouts/_partials/shot.html
 layouts/_partials/structured-data.html
 layouts/_shortcodes/contact.html
+layouts/_shortcodes/matrix-status.html
 layouts/_shortcodes/product.html
 layouts/baseof.html
 layouts/home.html
@@ -245,4 +246,5 @@ assets/images/backup/window-running.png
 content/en/backup.md
 content/en/backup/privacy.md
 content/en/backup/support.md
+content/en/matrix.md
 layouts/backup.html

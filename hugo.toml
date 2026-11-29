@@ -61,6 +61,10 @@ enableGitInfo = true      # real lastmod dates in the sitemap (the workflow chec
   companionPrice = "€1.99"
   # companionPlayLive = false: the Play listing is not published yet, so the page says "coming soon" instead of linking to it. Set it to true on release day.
   companionPlayLive = false
+  # Matrix: Network Inspector (Android app on Google Play, package com.focsd.matrix). matrixPlayLive = true: the listing is published and the card links to it (set false to show "coming soon").
+  matrixName = "Matrix"
+  matrixPlayUrl = "https://play.google.com/store/apps/details?id=com.focsd.matrix"
+  matrixPlayLive = true
 
 # The product index: the homepage lists these products in this order; each language lists its own.
 # A text may contain {token} placeholders. They are filled from [params] above with the lower-case parameter key, for example {pricefirstyear}, {backupprice} or {operatingsystems},
@@ -96,6 +100,17 @@ enableGitInfo = true      # real lastmod dates in the sitemap (the workflow chec
   urlparam = "companionplayurl"
   getkey = "getCompanion"
   soonkey = "companionSoon"
+
+[[languages.en.params.products]]
+  name = "{matrixname}"
+  path = "/matrix"
+  kicker = "Android app · Google Play"
+  line = "Inspect Wi-Fi, Bluetooth, cellular, IP, DNS and device details, and see what Android does not let apps read. No account, no ads, no analytics."
+  facts = ["Android 8 or later", "Public IP check only when you ask", "Results are not stored"]
+  liveparam = "matrixplaylive"
+  urlparam = "matrixplayurl"
+  getkey = "getMatrix"
+  soonkey = "matrixSoon"
 
 [[languages.lt.params.products]]
   name = "{product}"
