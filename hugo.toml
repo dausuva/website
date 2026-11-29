@@ -69,6 +69,10 @@ enableGitInfo = true      # real lastmod dates in the sitemap (the workflow chec
   privacyAuditorName = "Privacy Auditor"
   privacyAuditorPlayUrl = "https://play.google.com/store/apps/details?id=com.focsd.privacy.audit"
   privacyAuditorPlayLive = true
+  # AppId (Android app on Google Play, package com.focsd.appid). appIdPlayLive = true: the listing is published and the card links to it (set false to show "coming soon").
+  appIdName = "AppId"
+  appIdPlayUrl = "https://play.google.com/store/apps/details?id=com.focsd.appid"
+  appIdPlayLive = true
 
 # The product index: the homepage lists these products in this order; each language lists its own.
 # A text may contain {token} placeholders. They are filled from [params] above with the lower-case parameter key, for example {pricefirstyear}, {backupprice} or {operatingsystems},
@@ -126,6 +130,17 @@ enableGitInfo = true      # real lastmod dates in the sitemap (the workflow chec
   urlparam = "privacyauditorplayurl"
   getkey = "getPrivacyAuditor"
   soonkey = "privacyAuditorSoon"
+
+[[languages.en.params.products]]
+  name = "{appidname}"
+  path = "/appid"
+  kicker = "Android app · Google Play"
+  line = "Replace an app you chose to remove with a small placeholder that remembers why, and browse installed apps with their App IDs, screen time and storage. No account, no ads, no analytics."
+  facts = ["Android 7 or later", "Placeholders built with Termux", "No Internet permission"]
+  liveparam = "appidplaylive"
+  urlparam = "appidplayurl"
+  getkey = "getAppId"
+  soonkey = "appIdSoon"
 
 [[languages.lt.params.products]]
   name = "{product}"
