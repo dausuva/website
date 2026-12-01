@@ -1,0 +1,1 @@
+{{ if site.Params.backfillPypiLive }}<p><a class="button primary" href="{{ site.Params.backfillPypiUrl }}" rel="noopener">{{ T "getBackfill" }}</a> <a class="button" href="{{ site.Params.backfillBrewUrl }}" rel="noopener">{{ T "getBackfillBrew" }}</a></p>{{ else }}<p><span class="button primary" aria-disabled="true">{{ T "backfillSoon" }}</span></p>{{ end }}

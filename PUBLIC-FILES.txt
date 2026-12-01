@@ -70,6 +70,7 @@ layouts/_partials/search-title.html
 layouts/_partials/shot.html
 layouts/_partials/structured-data.html
 layouts/_shortcodes/appid-status.html
+layouts/_shortcodes/backfill-status.html
 layouts/_shortcodes/contact.html
 layouts/_shortcodes/matrix-status.html
 layouts/_shortcodes/privacy-auditor-status.html
@@ -249,6 +250,7 @@ content/en/backup.md
 content/en/backup/privacy.md
 content/en/backup/support.md
 content/en/appid.md
+content/en/backfill.md
 content/en/matrix.md
 content/en/privacy-auditor.md
 layouts/backup.html

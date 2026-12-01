@@ -73,6 +73,11 @@ enableGitInfo = true      # real lastmod dates in the sitemap (the workflow chec
   appIdName = "AppId"
   appIdPlayUrl = "https://play.google.com/store/apps/details?id=com.focsd.appid"
   appIdPlayLive = true
+  # backfill (command-line tool, version 0.3.0): live on PyPI and in the focsd/tap Homebrew tap. The card links to PyPI; the page shows both.
+  backfillName = "backfill"
+  backfillPypiUrl = "https://pypi.org/project/backfill/"
+  backfillBrewUrl = "https://github.com/focsd/homebrew-tap"
+  backfillPypiLive = true
 
 # The product index: the homepage lists these products in this order; each language lists its own.
 # A text may contain {token} placeholders. They are filled from [params] above with the lower-case parameter key, for example {pricefirstyear}, {backupprice} or {operatingsystems},
@@ -141,6 +146,17 @@ enableGitInfo = true      # real lastmod dates in the sitemap (the workflow chec
   urlparam = "appidplayurl"
   getkey = "getAppId"
   soonkey = "appIdSoon"
+
+[[languages.en.params.products]]
+  name = "{backfillname}"
+  path = "/backfill"
+  kicker = "Command-line tool · PyPI · Homebrew"
+  line = "Keeps every Claude Code and Codex session of a project inside the project: readable history, every tool call, per-turn summaries. Nothing leaves your machine, and secrets are stripped."
+  facts = ["macOS, Linux and Windows with Python 3.11 or later", "Free and open source", "Standard library only"]
+  liveparam = "backfillpypilive"
+  urlparam = "backfillpypiurl"
+  getkey = "getBackfill"
+  soonkey = "backfillSoon"
 
 [[languages.lt.params.products]]
   name = "{product}"
