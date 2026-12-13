@@ -1,10 +1,10 @@
 ---
 title: "backfill: keep every Claude Code and Codex session in your project"
-description: "backfill saves every Claude Code and Codex session of a project in the project itself: readable history, every tool call and per-turn summaries. Free, open source, nothing leaves your machine."
+description: "backfill saves every Claude Code and Codex session in the project itself, then turns the history into shared memory, post-mortem letters, digests and handoffs. Free, open source, nothing leaves your machine."
 url: "/backfill/"
 translationKey: "backfill"
 ---
-backfill keeps every **Claude Code** and **Codex** session of a project in the project itself. Install it once per computer; from then on each session you start, in any repository, is saved to that repository's `.claude-logs/` or `.codex-logs/` folder.
+backfill keeps every **Claude Code** and **Codex** session of a project in the project itself, and helps you keep what those sessions taught you. Install it once per computer; from then on each session you start, in any repository, is saved to that repository's `.claude-logs/` or `.codex-logs/` folder.
 
 {{< backfill-status >}}
 
@@ -17,27 +17,56 @@ backfill install                 # once per computer: hooks into Claude Code and
 backfill doctor                  # everything green? you are done
 ```
 
-Restart open Claude Code or Codex sessions. Upgrade with `pipx upgrade backfill` or `brew upgrade backfill`, then run `backfill install` once more.
+Restart open Claude Code or Codex sessions. Upgrade with `pipx upgrade backfill` or `brew upgrade backfill`, then run `backfill install` once more. `backfill sync` saves the history your agents already have for a project, so older work is covered too, and it is safe to repeat.
 
 ## What it does
 
-- **Readable history:** every prompt, answer and tool call as Markdown, plus the raw transcript, an event journal and one summary per turn.
-- **Search and recap:** `backfill search`, `backfill show`, `backfill digest` and `backfill recap` bring yesterday's work into a new session.
-- **Presets:** `minimal`, `standard` or `everything`, with a monthly layout, tool filters and a history cap per project.
-- **Housekeeping:** `backfill clean` shows what would be removed before it removes anything; `backfill doctor` checks the setup.
+### Save and read every session
+
+- **Readable history:** every prompt, answer and tool call as Markdown, plus the agent's raw transcript, an event journal and one summary per turn.
+- **Search and recap:** `backfill search`, `backfill show`, `backfill recap` and `backfill summary` bring yesterday's work into a new session. `backfill digest` prints a hand-off of the latest sessions to paste in.
+- **Presets:** `minimal`, `standard` or `everything`, with a monthly layout, tool filters and a history cap per project, set in `.agents/backfill.toml`.
+- **Export:** `backfill export` zips a project's logs.
+
+### One memory for both agents
+
+- **Per project:** Claude Code and Codex read and write the same `.agents/memory/` folder in the repository. It ignores itself in git, uses no symlinks, and backfill points Claude Code at it for you.
+- **Across projects:** a machine-wide memory in `~/.backfill/memory/` holds facts every project should know. `backfill memory pull` mirrors them into a project, and `backfill memory promote` publishes a project fact to all of them.
+
+### Turn sessions into lasting knowledge
+
+- **Mining:** `backfill mine` finds what should not be lost: prompts where you asked for knowledge to be captured, post-mortem letters and handoffs or plans, across one project or all of them. A ranked mode orders the candidates by signals such as corrections and the same instruction in several projects, and `--review` lets you accept, promote or reject each one. Nothing is accepted for you.
+- **Post-mortem letters:** a mistake, what it cost and how to prevent it, kept in `.claude-letters/` or `.codex-letters/`, named after the agent in use. `backfill letters search` finds earlier ones before a task starts, and `letters check` keeps their format.
+- **Handoffs:** `backfill handoff` prints a prompt with a context pack filled in: git state, commits, sessions and where each ended, letters and tasks that changed. Paste it into a session, or say "run `backfill handoff` and do what it says", and the agent writes the handoff into your knowledge folder. By default the pack starts at your previous handoff. `backfill handoff --check` then verifies the result: required sections, no leftover placeholders or secrets, and that every path and commit it names exists.
+- **Other agent tasks:** `backfill agent` prints ready prompts for capturing lessons, writing a dated digest, diagnosing a setup and writing a letter, and the tests check that every command those prompts name exists.
+- **Digests on a schedule (experimental):** `backfill schedule` writes a digest of what is new daily or weekly with launchd on macOS or Task Scheduler on Windows. No agent is started. An optional reminder (`[nudge]`, off by default) asks an agent to capture lessons after a long session.
+
+### Keep it healthy
+
+- **Check and repair:** `backfill doctor` checks that logging will really happen, and `doctor --fix` repairs what has a known safe repair. For anything else, `backfill repair` prints a redacted diagnosis inside a prompt for an agent, or, if you set up a local Ollama model, asks it on your machine (experimental).
+- **Older loggers:** `backfill loggers` finds home-made loggers still running in a project, such as old hooks and command loggers, and `--fix` copies their logs into backfill, backs the setup up, switches them off and notes it in the repository.
+- **See how it connects:** `backfill status --map` shows the hooks, memory, letters, digests and what the project's artifacts cost in disk space, in the agents' folders and in the repository.
+- **Clean up safely:** `backfill clean` shows what the agents keep on your machine, and with `--apply` moves old transcripts to a trash folder you can restore from, only when backfill holds a complete copy. `backfill retain` removes old journals, and nothing is removed without `--apply`.
+- **Secrets:** `backfill audit` looks for keys and tokens in the logs, redacts them with `--fix`, and with `--strict` can stop a commit.
+- **Commit only its own files:** `backfill files` lists what backfill put into a repository, and `backfill commit` commits those files in groups, never pushes, and never uses `--no-verify`.
 
 ## Private by design
 
-- Nothing leaves your machine: no account, no telemetry, no network access.
-- Secrets are stripped from the logs by default.
-- Log folders ignore themselves in git, so they are never committed by accident.
-- Hooks never fail or block an agent session.
+- Nothing leaves your machine: no account, no telemetry, no network access. The one exception is a local Ollama server on your own computer, if you choose to set one up.
+- Secrets are stripped from the logs by default, and from the local search index backfill builds for mining.
+- Log folders and the memory folder ignore themselves in git, so they are never committed by accident.
+- backfill never starts an agent and never pushes to a remote. Prompts are printed for you to paste, and the results are checked by commands you run.
+- Hooks never fail or block an agent session. A problem is written to a log and the session goes on.
 - Written with the Python standard library only. `backfill uninstall` removes the hooks and leaves your logs.
+
+## Documentation
+
+Every command and option has a man page: `backfill man install`, or `backfill man` for the overview. The same manual is available as web pages and Markdown, and as `llms.txt` and `commands.json` for agents, in the [manual folder of the repository](https://github.com/focsd/backfill/tree/main/manual). `backfill completion bash`, `zsh` or `fish` prints a tab-completion script.
 
 ## Requirements
 
-Python 3.11 or later, and Claude Code, Codex or both.
+Python 3.11 or later, and Claude Code, Codex or both. Logging and the commands run on macOS, Windows and Linux; scheduled digests are for macOS and Windows.
 
 ## Availability
 
-Version 0.3.0 is on [PyPI](https://pypi.org/project/backfill/) and in the [Homebrew tap](https://github.com/focsd/homebrew-tap). Questions are welcome at {{< contact >}}.
+Version 0.4.0 is on [PyPI](https://pypi.org/project/backfill/) and in the [Homebrew tap](https://github.com/focsd/homebrew-tap). backfill is open source under the Apache License 2.0; earlier versions were released under the MIT license. Questions are welcome at {{< contact >}}.
