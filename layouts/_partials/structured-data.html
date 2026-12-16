@@ -2,9 +2,9 @@
 {{- $websiteID := printf "%s#website" site.Home.Permalink -}}
 {{- $product := partial "product-page.html" . -}}
 {{- $softwareID := printf "%s#software" $product.Permalink -}}
-{{- $organization := dict "@type" "Organization" "@id" $organizationID "name" site.Params.brand "legalName" site.Params.company "identifier" site.Params.companyCode "url" site.Params.companyUrl "address" site.Params.address "sameAs" (slice site.Params.youtubeUrl) -}}
+{{- $organization := dict "@type" "Organization" "@id" $organizationID "name" site.Params.brand "legalName" site.Params.company "identifier" site.Params.companyCode "url" site.Params.companyUrl "address" site.Params.address "sameAs" (slice site.Params.youtubeUrl "https://github.com/focsd" "https://pypi.org/project/backfill/") -}}
 {{- $website := dict "@type" "WebSite" "@id" $websiteID "url" site.Home.Permalink "name" site.Title "inLanguage" site.Language.Locale "publisher" (dict "@id" $organizationID) -}}
-{{- $webpage := dict "@type" "WebPage" "@id" (printf "%s#webpage" .Permalink) "url" .Permalink "name" (partial "search-title.html" .) "description" .Description "inLanguage" site.Language.Locale "isPartOf" (dict "@id" $websiteID) -}}
+{{- $webpage := dict "@type" "WebPage" "@id" (printf "%s#webpage" .Permalink) "url" .Permalink "name" (partial "search-title.html" .) "description" .Description "inLanguage" site.Language.Locale "isPartOf" (dict "@id" $websiteID) "dateModified" (.Lastmod.Format "2006-01-02") -}}
 {{- $graph := slice $organization $website $webpage -}}
 {{- if or .Params.schoolPage (eq .TranslationKey "school") -}}
   {{- $webpage = merge $webpage (dict "about" (dict "@id" $softwareID)) -}}

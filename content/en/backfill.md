@@ -72,6 +72,15 @@ Nothing is assumed to be installed. Use a normal (not administrator) PowerShell 
 
 Then restart any open Claude Code or Codex sessions. If `backfill` is not found after step 4, run `pipx ensurepath` again and open a new window. `uv tool install backfill` works in place of pipx. The Windows install is covered by automated tests but has not yet been walked through on a real Windows machine, so tell us if anything differs.
 
+## A typical day
+
+```bash
+backfill status            # what is saved for this project
+backfill search "retry"    # find the session where you fixed the retry bug
+backfill digest            # paste this into a new session to continue where you stopped
+backfill handoff           # at the end of the day: have the agent write the handoff note
+```
+
 ## What it does
 
 ### Save and read every session
@@ -126,4 +135,4 @@ Python 3.11 or later, and Claude Code, Codex or both. Logging and the commands r
 
 ## Availability
 
-Version 0.4.0 is on [PyPI](https://pypi.org/project/backfill/) and in the [Homebrew tap](https://github.com/focsd/homebrew-tap). backfill is open source under the Apache License 2.0; earlier versions were released under the MIT license. Questions are welcome at {{< contact >}}.
+Version 0.4.0 is on [PyPI](https://pypi.org/project/backfill/) and in the [Homebrew tap](https://github.com/focsd/homebrew-tap). The source is on [GitHub](https://github.com/focsd/backfill). backfill is open source under the Apache License 2.0; earlier versions were released under the MIT license. Questions are welcome at {{< contact >}}.

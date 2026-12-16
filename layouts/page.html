@@ -7,4 +7,25 @@
   {{ if .Params.showRequest }}{{ partial "request.html" . }}{{ end }}
 </article>
 {{ if .Params.showPricing }}<section class="wrap section wide-section" aria-label="{{ T "pricing" }}">{{ partial "plans.html" . }}</section>{{ end }}
+{{ if .Params.companyHeader }}
+<section class="wrap section" id="more-products">
+  <h2>{{ T "moreFromDausuva" }}</h2>
+  <div class="grid products">
+    {{ $current := . }}
+    {{ range site.Params.products }}
+    {{- $item := . -}}
+    {{- $page := false -}}
+    {{- with $item.translationkey }}{{ with first 1 (where site.RegularPages "TranslationKey" .) }}{{ $page = index . 0 }}{{ end }}{{ else }}{{ with $item.path }}{{ with site.GetPage . }}{{ $page = . }}{{ end }}{{ end }}{{ end -}}
+    {{- if and $page (ne $page.RelPermalink $current.RelPermalink) (not $item.anchor) }}
+    <a class="card product linkcard" href="{{ $page.RelPermalink }}">
+      {{ with $item.kicker }}<span class="eyebrow">{{ partial "param-text.html" . }}</span>{{ end }}
+      <span class="card-title">{{ partial "param-text.html" $item.name }}</span>
+      <span class="product-line">{{ partial "param-text.html" $item.line }}</span>
+      <span class="more">{{ T "readMore" }} →</span>
+    </a>
+    {{- end }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}
 {{ end }}
