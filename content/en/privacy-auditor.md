@@ -2,11 +2,17 @@
 title: "Privacy Auditor: app and device privacy review for Android"
 description: "Privacy Auditor reviews installed apps, their permissions, special access and device security settings on your phone. Audits run on the device. No account, no ads, no analytics, no Internet permission."
 url: "/privacy-auditor/"
+htmlTitle: "Privacy Auditor: Android app permissions review | Dausuva"
+companyHeader: true
 translationKey: "privacy-auditor"
+software: {"type": "MobileApplication", "name": "Privacy Auditor", "category": "SecurityApplication", "operatingSystem": "Android 7.0 or later", "price": "0", "installUrl": "https://play.google.com/store/apps/details?id=com.focsd.privacy.audit", "downloadUrl": "https://play.google.com/store/apps/details?id=com.focsd.privacy.audit"}
+faq: [{"q": "Is Privacy Auditor free?", "a": "Yes. It is free on Google Play, with no ads and no in-app purchases."}, {"q": "Does it upload my app list or audit results?", "a": "No. Privacy Auditor declares no Internet permission and does not upload audit results. Results stay in the app's private storage, and a report leaves the phone only when you choose Android's Share action."}, {"q": "Can it tell me my phone is hacked?", "a": "No. The exposure score helps you choose what to review first. It is not proof that a phone is compromised or safe, and the app does not root the phone, intercept network traffic or install certificates."}, {"q": "What does it read?", "a": "The list of installed apps, the permissions they request, special access such as accessibility services and device administrators, and device security settings. It does not read your messages, contacts, photos, passwords or the contents of other apps."}, {"q": "Which Android versions does it support?", "a": "Android 7.0 (API 24) or later. Results depend on your Android version, phone maker and what Android makes available to ordinary apps."}]
 ---
 Privacy Auditor helps you see what the apps on your Android phone can access, and which security settings deserve a second look. It says plainly when Android does not expose something, instead of guessing.
 
 {{< privacy-auditor-status >}}
+
+**Free on Google Play.** Use it when you want to know which apps can see your location, microphone or notifications, or which settings leave your phone more exposed than it needs to be, without sending that list to anyone.
 
 ## What it reviews
 
@@ -34,6 +40,10 @@ Results depend on your Android version, phone maker and what Android makes avail
 
 Android 7.0 (API 24) or later.
 
+## Questions
+
+{{< faq >}}
+
 ## Availability
 
-Privacy Auditor is available on Google Play. Questions are welcome at {{< contact >}}.
+Privacy Auditor is **free** on Google Play. Questions are welcome at {{< contact >}}.

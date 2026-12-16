@@ -1,7 +1,7 @@
 ---
 title: "A calmer way to run your computer lab."
 htmlTitle: "Classroom Manager — Windows school lab management | Dausuva"
-description: "Prepare Windows classroom PCs, support lessons and maintain the lab from one console on your school network. Early access from Dausuva Labs."
+description: "Prepare Windows classroom PCs, support lessons and maintain the lab from one console on your school network, with no server or cloud account. Early access from Dausuva Labs."
 url: "/classroom-manager/"
 aliases: ["/school/"]
 layout: "landing"

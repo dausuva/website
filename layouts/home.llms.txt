@@ -26,6 +26,13 @@
 - [Support]({{ (site.GetPage "/backup/support").Permalink }})
 - Prices: {{ site.Params.backupPrice }} one-time for Dausuva Backup (Windows 10 and 11, Microsoft Store); {{ site.Params.companionPrice }} one-time for Backup Companion (Android, Google Play, optional)
 
+{{ end }}{{ with site.GetPage "/backfill" }}## backfill
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+- Install: `pipx install backfill` (or `uv tool install backfill`, or `brew install focsd/tap/backfill`); then `backfill install` and `backfill doctor`. Version {{ site.Params.backfillVersion }} is on [PyPI]({{ site.Params.backfillPypiUrl }}). Free and open source (Apache-2.0); macOS, Linux and Windows, Python 3.11 or later.
+
+{{ end }}{{ $apps := slice "/appid" "/matrix" "/privacy-auditor" }}{{ with site.GetPage "/appid" }}## Android apps (Google Play)
+{{ range $apps }}{{ with site.GetPage . }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{ end }}{{ end }}
 {{ end }}## {{ if $lt }}Palyginimai su kitais produktais{{ else }}Comparisons with other products{{ end }}
 {{ range (slice "/school/compare/" "/school/compare-approaches/" "/school/compare-faronics-insight/" "/school/compare-impero-education-pro/" "/school/compare-lanschool/" "/school/compare-windows-take-a-test/" "/school/compare-netsupport-school/" "/school/compare-remote-tools/" "/school/compare-tactical-rmm/" "/school/compare-veyon/") -}}
 {{ with site.GetPage . }}- [{{ .Title }}]({{ .Permalink }})

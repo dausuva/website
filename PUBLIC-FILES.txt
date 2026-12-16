@@ -126,6 +126,7 @@ layouts/home.llms.txt
 layouts/robots.txt
 content/en/school/feature-requests.md
 content/lt/school/feature-requests.md
+layouts/_shortcodes/faq.html
 layouts/_shortcodes/featurerequest.html
 content/en/school/tutorial.md
 content/en/school/tutorial/automation.md

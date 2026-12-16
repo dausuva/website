@@ -1,6 +1,6 @@
 ---
 title: "Your Android phone, safely on your PC."
-htmlTitle: "Dausuva Backup: back up an Android phone to your Windows PC | Dausuva"
+htmlTitle: "Dausuva Backup: Android phone backup to your PC | Dausuva"
 description: "Dausuva Backup copies your Android phone's apps, photos, videos and files to your Windows PC over USB, checks the copy and restores it. Each backup in its own folder, no account, no cloud. €1.99, one-time."
 url: "/backup/"
 layout: "backup"

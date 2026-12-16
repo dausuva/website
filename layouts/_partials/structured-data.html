@@ -15,11 +15,23 @@
   {{- $software := dict "@type" "SoftwareApplication" "@id" $softwareID "name" site.Params.product "url" .Permalink "description" $copy.description "operatingSystem" (delimit site.Params.operatingSystems ", ") "applicationCategory" "EducationalApplication" "softwareVersion" site.Params.version "inLanguage" site.Language.Locale "publisher" (dict "@id" $organizationID) -}}
   {{- $graph = $graph | append $software -}}
 {{- end -}}
+{{- with .Params.software -}}
+  {{- $softID := printf "%s#software" $.Permalink -}}
+  {{- $app := dict "@type" (.type | default "SoftwareApplication") "@id" $softID "name" .name "url" $.Permalink "description" $.Description "operatingSystem" .operatingSystem "applicationCategory" .category "inLanguage" site.Language.Locale "publisher" (dict "@id" $organizationID) "offers" (dict "@type" "Offer" "price" (.price | default "0") "priceCurrency" "EUR") -}}
+  {{- with .version }}{{ $app = merge $app (dict "softwareVersion" .) }}{{ end -}}
+  {{- with .license }}{{ $app = merge $app (dict "license" .) }}{{ end -}}
+  {{- with .downloadUrl }}{{ $app = merge $app (dict "downloadUrl" .) }}{{ end -}}
+  {{- with .installUrl }}{{ $app = merge $app (dict "installUrl" .) }}{{ end -}}
+  {{- with .codeRepository }}{{ $app = merge $app (dict "codeRepository" .) }}{{ end -}}
+  {{- $webpage = merge $webpage (dict "about" (dict "@id" $softID)) -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" site.Params.brand "item" site.Home.Permalink) (dict "@type" "ListItem" "position" 2 "name" .name "item" $.Permalink) -}}
+  {{- $graph = slice $organization $website $webpage $app (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumbs" $.Permalink) "itemListElement" $crumbs) -}}
+{{- end -}}
 {{- if or .Params.backupPage (eq .Layout "backup") -}}
   {{- $backupHome := site.GetPage "/backup" -}}
   {{- $backupID := printf "%s#software" $backupHome.Permalink -}}
   {{- $webpage = merge $webpage (dict "about" (dict "@id" $backupID)) -}}
-  {{- $graph = slice $organization $website $webpage (dict "@type" "SoftwareApplication" "@id" $backupID "name" site.Params.backupName "url" $backupHome.Permalink "description" $backupHome.Description "operatingSystem" "Windows 10, Windows 11" "applicationCategory" "UtilitiesApplication" "softwareVersion" site.Params.backupVersion "inLanguage" site.Language.Locale "publisher" (dict "@id" $organizationID)) -}}
+  {{- $graph = slice $organization $website $webpage (dict "@type" "SoftwareApplication" "@id" $backupID "name" site.Params.backupName "url" $backupHome.Permalink "description" $backupHome.Description "operatingSystem" "Windows 10, Windows 11" "applicationCategory" "UtilitiesApplication" "softwareVersion" site.Params.backupVersion "inLanguage" site.Language.Locale "publisher" (dict "@id" $organizationID) "offers" (dict "@type" "Offer" "price" (replaceRE `[^0-9.]` "" site.Params.backupPrice) "priceCurrency" "EUR")) -}}
 {{- end -}}
 {{- if .Params.schoolPage -}}
   {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" site.Params.product "item" $product.Permalink) (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) -}}
@@ -62,7 +74,7 @@
   {{- range findRESubmatch `(?s)<details><summary>(.*?)</summary><p>(.*?)</p></details>` .RawContent -}}
     {{- $questions = $questions | append (dict "@type" "Question" "name" (plainify (index . 1)) "acceptedAnswer" (dict "@type" "Answer" "text" (plainify (index . 2)))) -}}
   {{- end -}}
-{{- else if and (or (eq .TranslationKey "school") (eq .TranslationKey "backup")) .Params.faq -}}
+{{- else if .Params.faq -}}
   {{- range .Params.faq -}}
     {{- $questions = $questions | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) -}}
   {{- end -}}

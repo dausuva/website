@@ -1,4 +1,17 @@
-{{ if or .Params.backupPage (eq .Layout "backup") }}
+{{ if or .Params.companyHeader (and .IsHome (eq site.Language.Lang "en")) }}
+<header class="site-header"><div class="wrap bar">
+  <a class="brand" href="{{ site.Home.RelPermalink }}"><span class="brand-mark" aria-hidden="true">d.</span><span>Dausuva<small>{{ T "companyTagline" }}</small></span></a>
+  <nav aria-label="{{ T "navigation" }}">
+    {{ $current := . }}
+    <a href="{{ site.Home.RelPermalink }}#products">{{ T "navProducts" }}</a>
+    <a href="{{ partial "page-url.html" "/school/" }}">{{ site.Params.product }}</a>
+    {{ with site.GetPage "/backup" }}<a href="{{ .RelPermalink }}"{{ if eq $current.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ site.Params.backupName }}</a>{{ end }}
+    {{ with site.GetPage "/backfill" }}<a href="{{ .RelPermalink }}"{{ if eq $current.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ site.Params.backfillName }}</a>{{ end }}
+    {{ with site.GetPage "/blog" }}<a href="{{ .RelPermalink }}">Blog</a>{{ end }}
+    <a class="nav-cta" href="{{ (site.GetPage "/backup/support").RelPermalink }}">{{ T "supportPage" }} ↗</a>
+  </nav>
+</div></header>
+{{ else if or .Params.backupPage (eq .Layout "backup") }}
 <header class="site-header"><div class="wrap bar">
   <a class="brand" href="{{ (site.GetPage "/backup").RelPermalink }}"><span class="brand-mark" aria-hidden="true">d.</span><span>Dausuva<small>Backup</small></span></a>
   <nav aria-label="{{ T "navigation" }}">

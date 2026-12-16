@@ -1,0 +1,1 @@
+{{- with .Page.Params.faq -}}<div class="faq-list">{{ range . }}<details><summary>{{ .q }}</summary><p>{{ .a }}</p></details>{{ end }}</div>{{- end -}}
